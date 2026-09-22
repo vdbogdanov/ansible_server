@@ -1,0 +1,13 @@
+---
+- name: Update cache
+  ansible.builtin.dnf:
+    update_cache: true
+
+- name: Upgrade all packages
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+
+- name: Reboot server
+  ansible.builtin.reboot:
+    reboot_timeout: 3600
